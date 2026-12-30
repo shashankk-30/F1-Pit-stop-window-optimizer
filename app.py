@@ -88,6 +88,11 @@ st.markdown(
         color: #111827;
         margin-left: 6px;
     }
+    @media (max-width: 768px) {
+        .metric-card { padding: 10px 12px; }
+        .metric-value { font-size: 1.1rem; }
+        .block-container { padding-left: 1rem; padding-right: 1rem; padding-top: 1.5rem; }
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -306,7 +311,7 @@ def main() -> None:
                 else:
                     st.warning("No sessions listed in the FastF1 schedule for this event.")
 
-        load_clicked = st.button("Load / Refresh Session", type="primary", use_container_width=True)
+        load_clicked = st.button("Load / Refresh Session", type="primary", width="stretch")
 
         st.divider()
         st.header("Estimated Fuel Model")
@@ -583,7 +588,7 @@ def main() -> None:
             height=420,
             legend_title="Compound / Status",
         )
-        st.plotly_chart(fig_pace, use_container_width=True)
+        st.plotly_chart(fig_pace, width="stretch")
 
         st.markdown("#### Fuel-Adjusted Stint Degradation vs Tyre Age (Correlation View)")
         st.caption(
@@ -607,7 +612,7 @@ def main() -> None:
             yaxis_title="Fuel-Adj. Pace Delta vs Stint Start (s, est.)",
             height=360,
         )
-        st.plotly_chart(fig_deg, use_container_width=True)
+        st.plotly_chart(fig_deg, width="stretch")
 
     # --- TAB 2: ML Prediction & Validation ---
     with tab_model:
@@ -644,7 +649,7 @@ def main() -> None:
                     },
                 ]
             )
-            st.dataframe(metrics_df, use_container_width=True, hide_index=True)
+            st.dataframe(metrics_df, width="stretch", hide_index=True)
             st.caption(
                 f"{model_origin_note} Chronological validation split at **Lap {int(models.split_lap_cutoff)}** "
                 f"(trains on laps ≤ {int(models.split_lap_cutoff)}, evaluates on laps > {int(models.split_lap_cutoff)}). "
@@ -691,7 +696,7 @@ def main() -> None:
                 yaxis_title="Lap Time (s)",
                 height=380,
             )
-            st.plotly_chart(fig_val, use_container_width=True)
+            st.plotly_chart(fig_val, width="stretch")
 
             # Short upcoming stint forecast preview
             last_clean_row = clean_drv[clean_drv["LapNumber"] <= ref_lap]
@@ -719,7 +724,7 @@ def main() -> None:
                 stint_fc.assign(
                     Formatted=stint_fc["predicted_lap_sec"].apply(_format_lap_time)
                 ),
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
 
@@ -900,13 +905,22 @@ def main() -> None:
                 yaxis_title=f"Gap (s) — Positive = {selected_driver} Ahead",
                 height=380,
             )
-            st.plotly_chart(fig_gap, use_container_width=True)
+            st.plotly_chart(fig_gap, width="stretch")
 
-            st.dataframe(comp_df, use_container_width=True, hide_index=True)
+            st.dataframe(comp_df, width="stretch", hide_index=True)
 
             with st.expander("Assumptions & Caveats"):
                 for caveat in result.caveats:
                     st.write(f"- {caveat}")
+
+    st.divider()
+    st.caption(
+        "Data attribution: Primary historical race data (2023–2026) from "
+        "[OpenF1](https://openf1.org/) (`https://api.openf1.org/v1`), licensed under "
+        "[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) for educational "
+        "and non-commercial use. Optional fallback source: FastF1. Unofficial fan/educational "
+        "project — not affiliated with, endorsed, or sponsored by Formula 1 or the FIA."
+    )
 
 
 if __name__ == "__main__":

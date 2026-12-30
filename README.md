@@ -101,6 +101,26 @@ pytest -v
 
 ---
 
+## Deploy as a Shareable Website (Streamlit Community Cloud)
+
+Visitors do **not** need Python installed. You can deploy directly from GitHub on the free **Streamlit Community Cloud** tier:
+
+1. Go to [https://share.streamlit.io](https://share.streamlit.io) and sign in with your GitHub account.
+2. Click **Create app** (or **New app**) and select **Deploy a public app from GitHub**.
+3. Enter these exact settings:
+   - **Repository:** `shashankk-30/F1-Pit-stop-window-optimizer`
+   - **Branch:** `main`
+   - **Main file path:** `app.py`
+4. Click **Deploy!** (No secrets or F1TV credentials are required for the default **OpenF1 Public API** source.)
+
+### What happens on first cloud load
+- The repository intentionally excludes `.openf1_cache/` and `.models/` to keep git clean and respect OpenF1's terms.
+- On cold start, Streamlit automatically fetches the latest completed **2026** Race session from `https://api.openf1.org/v1`, prepares features, trains the baseline + tree models in memory, and caches the result for subsequent visitors.
+- Dark theme and headless server settings are preconfigured in `.streamlit/config.toml`.
+- *(Optional)* Only if you want visitors to use the secondary **FastF1** source for **2023–2026** seasons, configure `F1_USERNAME` and `F1_PASSWORD` in Streamlit Cloud → **App settings → Secrets** (never commit credentials to GitHub).
+
+---
+
 ## Verified Real-Data Results
 
 ### Primary Public Demo: OpenF1 — `2026 United Arab Emirates — Yas Marina — Race` (`2026-12-06`)
