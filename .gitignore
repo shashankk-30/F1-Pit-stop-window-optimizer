@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local API caches (public data downloaded at runtime; not redistributed in git)
+.openf1_cache/
+.fastf1_cache/
+fastf1_cache/
+
+# Saved trained model artifacts (generated locally by train_demo.py)
+.models/
+
+# Environment / secrets
+.env
+.env.*
+*.key
+*.pem
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
